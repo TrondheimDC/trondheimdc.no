@@ -91,6 +91,10 @@ export default function (eleventyConfig) {
     return JSON.stringify(value ?? null);
   });
 
+  eleventyConfig.addFilter("jsonLd", function (value) {
+    return JSON.stringify(value ?? null).replace(/</g, "\\u003c");
+  });
+
   // Pages for hidden features are skipped at build time; their source is kept.
   const hiddenPages = {
     program: ["program/index.njk", "en/program/index.njk", "program-ics.11ty.js"],

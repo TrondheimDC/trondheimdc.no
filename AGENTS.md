@@ -104,6 +104,7 @@ Long-form Markdown under `_includes/content/{no,en}/` is rendered into sections 
 - **UI strings / labels** (nav items, button text, short headings) live in `_data/i18n.js` as `{ no: {...}, en: {...} }`, accessed via the `t` filter or `i18n[lang]`. Use dot-notation keys (e.g. `nav.about`).
 - **Long-form prose** (about text, CoC body, practical info, volunteer info, partner pitch) lives as **Markdown** under `_includes/content/{no,en}/`, one file per section per language. Render it through the markdown filter — do not paste paragraphs into `i18n.js`.
 - Keep NO and EN content in sync structurally; if a section exists in one language it should exist in the other.
+- The conference is called **TDC** and is organized by the association **TrondheimDC**. Use these names consistently without expanding TDC to an old name. The home pages include Event JSON-LD; keep it consistent with the visible content and current event details.
 - Dates/times: the conference is **Monday 19 October 2026**, venue **Clarion Hotel & Congress Trondheim, Brattørkaia 1**.
 
 ---

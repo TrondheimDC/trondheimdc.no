@@ -6,7 +6,7 @@
  * event is written as a UTC instant (…Z) and the file needs no VTIMEZONE block.
  */
 
-const PRODUCT_ID = "-//Trondheim Developer Conference//TDC website//EN";
+const PRODUCT_ID = "-//TrondheimDC//TDC website//EN";
 const encoder = new TextEncoder();
 
 // Calendar entries are written in English regardless of the page language:
