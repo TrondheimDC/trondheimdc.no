@@ -1,6 +1,6 @@
 ### A conference by and for the Trondheim region
 
-TDC is organized by [TrondheimDC](https://forening.trondheimdc.no/), an association of volunteers from technology communities in the Trondheim region. Our purpose is to host a non-commercial, volunteer-driven conference for technology enthusiasts, where we can learn from one another, share knowledge, and connect.
+TDC is organized by TrondheimDC, an association of volunteers from technology communities in the Trondheim region. Our purpose is to host a non-commercial, volunteer-driven conference for technology enthusiasts, where we can learn from one another, share knowledge, and connect.
 
 Any potential surplus is used to support the following year's conference and to fund events in Trondheim organised by different tech groups. For example, we use funds to provide venues for meetups, and the conference statutes explicitly state that the event should contribute to enabling further growth in the IT community in the Trondheim region through talks, meetings, and networking.
 
