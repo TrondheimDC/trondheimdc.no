@@ -29,6 +29,35 @@
      of its own (a talk) sets canonical: true and points at itself. #}
   <link rel="canonical" href="{{ site.url }}{{ page.url if canonical else ('/en/' if lang == 'en' else '/') }}">
 
+  {% if eventStructuredData %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": {{ site.title | jsonLd | safe }},
+    "description": {{ description | jsonLd | safe }},
+    "startDate": {{ site.date | jsonLd | safe }},
+    "url": {{ (site.url + page.url) | jsonLd | safe }},
+    "location": {
+      "@type": "Place",
+      "name": "Clarion Hotel & Congress Trondheim",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Brattørkaia 1",
+        "addressLocality": "Trondheim",
+        "postalCode": "7010",
+        "addressCountry": "NO"
+      }
+    },
+    "organizer": {
+      "@type": "Organization",
+      "name": {{ site.organizer.name | jsonLd | safe }},
+      "url": {{ site.organizer.url | jsonLd | safe }}
+    }
+  }
+  </script>
+  {% endif %}
+
   {# Theme colour matches the design tokens (dark default / light override). #}
   <meta name="theme-color" content="#0F0F0F" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#FEFEFE" media="(prefers-color-scheme: light)">

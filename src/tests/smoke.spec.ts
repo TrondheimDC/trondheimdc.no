@@ -79,6 +79,32 @@ test.describe('Pages load', () => {
   }
 });
 
+test.describe('Conference identity', () => {
+  for (const path of ['/', '/en/']) {
+    test(`${path} identifies TDC and its organizer`, async ({ page }) => {
+      await page.goto(path);
+      const about = page.locator('#about');
+      await expect(about.getByRole('link', { name: 'TrondheimDC' })).toHaveAttribute('href', 'https://forening.trondheimdc.no/');
+      await expect(about).not.toContainText('Trondheim Developer Conference');
+
+      const description = await page.locator('meta[name="description"]').getAttribute('content');
+      expect(description).toContain('TrondheimDC');
+      expect(description).not.toContain('Trondheim Developer Conference');
+
+      const event = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() ?? '');
+      expect(event).toMatchObject({
+        '@type': 'Event',
+        name: 'TDC 2027',
+        startDate: '2027-10-25',
+        url: `https://2027.trondheimdc.no${path}`,
+        description,
+        organizer: { '@type': 'Organization', name: 'TrondheimDC', url: 'https://forening.trondheimdc.no/' },
+        location: { '@type': 'Place', name: 'Clarion Hotel & Congress Trondheim' },
+      });
+    });
+  }
+});
+
 test.describe('Program schedule', () => {
   test.skip(!FLAGS.program, 'Program is hidden for 2027');
 
