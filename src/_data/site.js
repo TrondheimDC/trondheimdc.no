@@ -8,10 +8,6 @@ export default {
   url: "https://2027.trondheimdc.no",
   date: "2027-10-25",
   venue: "Clarion Hotel Trondheim",
-  organizer: {
-    name: "TrondheimDC",
-    url: "https://forening.trondheimdc.no/",
-  },
   email: "connect@trondheimdc.no",
   partnerEmail: "partner@trondheimdc.no",
   ticketUrl,
