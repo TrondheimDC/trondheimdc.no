@@ -9,7 +9,7 @@
     "test:ci": "playwright test --reporter=list"
   },
   "devDependencies": {
-    "@playwright/test": "^1.40.0",
+    "@playwright/test": "^1.65.2",
     "serve": "^14.2.0"
   }
 }

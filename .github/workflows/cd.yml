@@ -20,7 +20,7 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -51,7 +51,7 @@ jobs:
 
   e2e-new:
     name: e2e (new site)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     # Prevent a stuck browser/server process from consuming GitHub's entire
     # six-hour runner limit without producing a useful result.
     timeout-minutes: 10
@@ -102,7 +102,7 @@ jobs:
           retention-days: 7
 
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     # Gates on the new-site build + e2e, then deploys the Eleventy site to the
     # production root. The --delete below also clears the now-retired
     # /secret_new_duck_site/ preview folder from the server on the next deploy.
@@ -136,7 +136,7 @@ jobs:
         run: rm -f ~/.ssh/deploy_key
 
   summary:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     needs: [build, e2e-new, deploy]
     if: always()
     steps:
